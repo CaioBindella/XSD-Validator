@@ -45,9 +45,21 @@ def enhance_error_message(msg, trial_element=None):
         base = (f"Missing Required Subtag: The container &lt;{parent_tag}&gt; has no "
                 f"&lt;{child_tag}&gt; subtag.")
 
-        # As subtags compostas têm campos obrigatórios próprios, então para elas
-        # não faz sentido sugerir a versão vazia.
-        if child_tag in ('secondary_id', 'ethics_review'):
+        # <ethics_review> tem 6 subtags obrigatórias. A forma "sem valor" que a
+        # ICTRP pede é o bloco inteiro com as subtags vazias, não uma subtag
+        # isolada. Cobre tanto <ethics_reviews> sem <ethics_review> quanto um
+        # <ethics_review> incompleto.
+        if 'ethics_review' in (parent_tag, child_tag):
+            from field_rules import ETHICS_REVIEW_SUBTAGS
+            empty_subtags = "".join(f"&lt;{tag}/&gt;" for tag in ETHICS_REVIEW_SUBTAGS)
+            return (f"{base} [TIP: Every &lt;ethics_reviews&gt; needs at least one complete "
+                    f"&lt;ethics_review&gt;. If there is no ethics review data, send all subtags empty: "
+                    f"&lt;ethics_reviews&gt;&lt;ethics_review&gt;{empty_subtags}"
+                    f"&lt;/ethics_review&gt;&lt;/ethics_reviews&gt;.]")
+
+        # secondary_id também tem campos obrigatórios próprios, então não faz
+        # sentido sugerir a versão vazia.
+        if child_tag == 'secondary_id':
             return f"{base} [TIP: Add a complete &lt;{child_tag}&gt; block inside &lt;{parent_tag}&gt;.]"
 
         return (f"{base} [TIP: If there is no value, send the empty subtag: "

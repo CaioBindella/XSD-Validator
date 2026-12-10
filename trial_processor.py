@@ -131,7 +131,7 @@ def fill_empty_containers(trial, trial_warnings):
     reprova o trial; com a subtag vazia (<hc_code/>), que é como a ICTRP pede
     que se declare "sem valor", o vazio é preservado em vez de virar '-'.
     """
-    from field_rules import EMPTY_CONTAINERS_RULES, EMPTY_CONTAINERS_POLICY
+    from field_rules import EMPTY_CONTAINERS_RULES, EMPTY_CONTAINERS_POLICY, ETHICS_REVIEW_SUBTAGS
 
     for parent_tag, child_tag in EMPTY_CONTAINERS_RULES.items():
         if EMPTY_CONTAINERS_POLICY.get(parent_tag) == 'error':
@@ -158,7 +158,7 @@ def fill_empty_containers(trial, trial_warnings):
                     new_child.append(authority)
                 elif child_tag == 'ethics_review':
                     new_child = etree.Element(child_tag)
-                    for sub_elem in ['status', 'approval_date', 'contact_name', 'contact_address', 'contact_phone', 'contact_email']:
+                    for sub_elem in ETHICS_REVIEW_SUBTAGS:
                         elem = etree.Element(sub_elem)
                         elem.text = "-"
                         new_child.append(elem)

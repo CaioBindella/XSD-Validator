@@ -225,11 +225,22 @@ EMPTY_CONTAINERS_RULES = {
 #                 subtag, o XSD reprova e o registro nacional tem que corrigir
 #                 o XML na origem.
 #
+# Um container vai para 'error' quando a importação da ICTRP comprovadamente
+# descarta o registro que o traz vazio. O 'autofill' esconde o erro: o trial
+# aparece como válido aqui e depois some na importação.
+#   - health_condition_code/keyword: PER-003-10 (Peru, set/2026).
+#   - ethics_reviews: PER-037-08 (Peru, dez/2026). O arquivo tinha 201 trials
+#     e a ICTRP importou 200.
+# No mesmo arquivo de dez/2026, 7 trials vieram com <primary_outcome> e
+# <secondary_outcome> sem subtag e foram importados normalmente; por isso esses
+# containers continuam em 'autofill'.
+#
 # ATENÇÃO: só o container sem subtag alguma é reprovado. A forma
 # <health_condition_code><hc_code/></health_condition_code> é o jeito correto de
 # representar "sem valor" segundo a ICTRP: ela é aceita e o valor vazio é
 # preservado (não vira '-', justamente para não inventar dado que a origem
-# declarou como inexistente).
+# declarou como inexistente). Para ethics_reviews a forma "sem valor" é um
+# <ethics_review> com todas as subtags de ETHICS_REVIEW_SUBTAGS vazias.
 # =========================================================================
 EMPTY_CONTAINERS_POLICY = {
     'health_condition_code': 'error',
@@ -241,5 +252,11 @@ EMPTY_CONTAINERS_POLICY = {
     'secondary_sponsor': 'autofill',
     'secondary_ids': 'autofill',
     'source_support': 'autofill',
-    'ethics_reviews': 'autofill',
+    'ethics_reviews': 'error',
 }
+
+# Subtags obrigatórias de <ethics_review>, na ordem exigida pelo XSD.
+ETHICS_REVIEW_SUBTAGS = [
+    'status', 'approval_date', 'contact_name',
+    'contact_address', 'contact_phone', 'contact_email',
+]
