@@ -125,7 +125,7 @@ EMPTY_FIELD_POLICY = {
     'date_enrolment': 'warning',
     'type_enrolment': 'warning',
     'target_size': 'warning',
-    'recruitment_status': 'error',
+    'recruitment_status': 'warning',  # ICTRP aceita vazio (Ghassan, dez/2026)
     'url': 'error',
     'study_type': 'warning',
     'study_design': 'warning',
@@ -178,7 +178,7 @@ EMPTY_FIELD_POLICY = {
     'i_keyword': 'nothing',
 
     # --- primary / secondary outcome ---
-    'prim_outcome': 'error',
+    'prim_outcome': 'warning',  # ICTRP aceita vazio (Ghassan, dez/2026)
     'sec_outcome': 'warning',
 
     # --- secondary_sponsor ---
@@ -232,8 +232,9 @@ EMPTY_CONTAINERS_RULES = {
 #   - ethics_reviews: PER-037-08 (Peru, dez/2026). O arquivo tinha 201 trials
 #     e a ICTRP importou 200.
 # No mesmo arquivo de dez/2026, 7 trials vieram com <primary_outcome> e
-# <secondary_outcome> sem subtag e foram importados normalmente; por isso esses
-# containers continuam em 'autofill'.
+# <secondary_outcome> sem subtag e foram importados normalmente. O Ghassan
+# confirmou que a ICTRP aceita outcomes vazios (e recruitment_status vazio),
+# então esses containers ficam em 'autofill' e geram só aviso.
 #
 # ATENÇÃO: só o container sem subtag alguma é reprovado. A forma
 # <health_condition_code><hc_code/></health_condition_code> é o jeito correto de
